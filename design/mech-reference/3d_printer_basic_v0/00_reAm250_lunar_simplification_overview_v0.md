@@ -55,21 +55,23 @@ Original extracted reAM250 BOM:
 - Count method: lines matching a BOM row pattern in `reAm250_BoM_en_v1_1_0.txt`.
 
 First-round simplification:
-- Candidate functional rows: `21`
+- Candidate item rows: `29`
+- Removed trace-label rows: `3`
 - Removed major function families: `6`
-- Line-item compression: `401 -> 21` (`94.8%` fewer rows)
+- Line-item compression to first-pass item rows: `401 -> 29` (`92.8%` fewer rows)
 
 KB validation / availability:
 - Subsystem functions checked: `18`
 - Subsystems available or adaptable from KB: `16`
 - Subsystems missing: `2`
 - Subsystem availability: `88.9%`
-- Minimum item functions checked: `27`
+- Minimum item functions checked for retained candidate functions: `27`
 - Minimum item functions available from KB: `25`
 - Minimum item functions missing: `2`
 - Minimum-item availability: `92.6%`
+- Additional not-found candidate excluded before second-pass BOM: `1`
 - Representative validation command rows passed: `32`
-- Candidate validation not-found and excluded from final BOM: `1`
+- Candidate validation not-found and excluded from second-pass BOM: `1`
   (`position_sensor_set`; replaced by explicit sensor items)
 
 Second-round simplification:
@@ -83,7 +85,7 @@ Second-round simplification:
 ## Where To Inspect Details
 
 Use the CSV files as the table sources:
-- First-pass source reduction and candidate functions:
+- First-pass source reduction and candidate item rows:
   `01_reAm250_lunar_first_pass_summary_v0.csv`
 - KB availability checks:
   `02_reAm250_lunar_KB_validation_summary_v0.csv`

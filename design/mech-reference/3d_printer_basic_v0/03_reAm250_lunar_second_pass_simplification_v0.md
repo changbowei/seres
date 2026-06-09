@@ -7,7 +7,8 @@ Purpose:
 - Produce the second-pass recommended candidate BOM shape before YAML creation.
 
 Input:
-- First-pass candidate functional rows: `21`
+- First-pass item rows from `01`: `29`
+- First-pass candidate functions represented by those rows: `21`
 - Subsystem functions missing after KB check: `2`
 - Minimum item functions missing after KB check: `2`
 
@@ -21,46 +22,48 @@ Output:
 
 - `03_reAm250_lunar_second_pass_summary_v0.csv`: one row per second-pass
   output item. Folded or excluded first-pass candidate functions remain as rows
-  with `Output item = none`. Columns include record type, trace label, input
-  candidate function, input candidate KB item, input candidate quantity,
-  decision, output item, output quantity, output row count, output status, and
-  reason note.
+  with `Item name = none`. `Item name` is the first column and primary reading
+  key. Columns include item name, record type, trace label, input candidate
+  function role, input candidate KB item, input candidate quantity, decision, item
+  quantity, item row count, item status, and reason note.
 
 Row grain:
 - One row per second-pass output item.
 - Folded or excluded first-pass candidate functions remain as rows with
-  `Record type = second_pass_no_output` and `Output item = none`.
+  `Record type = second_pass_no_output` and `Item name = none`.
 
 Column notes:
+- `Item name`: second-pass BOM item name. This is the primary reading key for
+  the CSV; `none` means no standalone item remains after folding/exclusion.
 - `Record type`: `second_pass_output_item` or `second_pass_no_output`.
 - `Trace label`: first-pass trace label inherited from `01`.
-- `Input candidate function`: first-pass candidate function being processed.
+- `Input function role`: first-pass function role being processed.
 - `Input candidate KB item`: first-pass candidate item or item group.
 - `Input candidate qty`: first-pass candidate quantity for that function. This
   is descriptive, not additive.
 - `Decision`: second-pass action taken.
-- `Output item`: second-pass BOM item; `none` for folded or excluded rows.
-- `Output qty`: explicit quantity for the output item; `0` for folded or
+- `Item qty`: explicit quantity for the item; `0` for folded or
   excluded rows.
-- `Output row count`: `1` for a retained output item row, `0` otherwise.
-- `Output status`: existing/adapted/new/import/folded/excluded status.
+- `Item row count`: `1` for a retained output item row, `0` otherwise.
+- `Item status`: existing/adapted/new/import/folded/excluded status.
 - `Reason note`: short reason for the second-pass decision.
 
 ## Count Method
 
-- The input rows are the first-pass candidate functions from
-  `01_reAm250_lunar_first_pass_summary_v0.csv`.
+- The input rows are item rows from
+  `01_reAm250_lunar_first_pass_summary_v0.csv`, grouped by their candidate
+  role during second-pass reasoning.
 - `Input candidate qty` is descriptive in this file and should not be summed,
   because a single first-pass candidate can expand into several second-pass
   output rows.
-- `Output row count` is `1` for each second-pass BOM item row and `0` for
+- `Item row count` is `1` for each second-pass BOM item row and `0` for
   folded or excluded rows.
-- `Output qty` is the explicit quantity for the second-pass item. It is `0` for
+- `Item qty` is the explicit quantity for the second-pass item. It is `0` for
   folded or excluded rows and is not a mass rollup.
 - The second-pass summary CSV totals must match:
   - Unique input candidate functions: `21`
-  - Output row count total: `26`
-  - Output qty total: `31`
+  - Item row count total: `26`
+  - Item qty total: `31`
 
 ## Decision Notes
 
