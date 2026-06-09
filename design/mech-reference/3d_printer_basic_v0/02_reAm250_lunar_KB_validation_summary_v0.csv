@@ -1,0 +1,79 @@
+Record type,Check level,Target,Existing KB reference,Recipe present,Validation status,Assessment,Validated id,Validated id type
+availability_check,subsystem,Precision frame,"structural_steel_frame, steel_frame_welded",yes,available by file/recipe search,Available. Use structural_steel_frame for heavy datum frame or steel_frame_welded if mass is reduced.,,
+availability_check,subsystem,Dust-tight enclosure,enclosure_steel_large; avoid chamber_shell_sealed unless pressure/vacuum sealing is required,yes,chamber_shell_sealed validated; enclosure_steel_large exists,Available with adaptation. Use large steel enclosure plus explicit seals/windows.,,
+availability_check,subsystem,Laser source,none found,no,missing,"Not available. Existing laser_power_control_system_v0 is control/power, not the beam source.",,
+availability_check,subsystem,Galvo scanner/F-theta optics,none found,no,missing,Not available. Existing optical metrology/alignment items are not a print scanner.,,
+availability_check,subsystem,Laser control/power,"laser_power_control_system_v0, power_supply_high_voltage, power_supply_dc_controlled",yes,laser_power_control_system_v0 validated,"Available as imported/control equipment, not local laser source manufacturing.",,
+availability_check,subsystem,Protected window,"transparent_panel_set; materials aluminosilicate_glass, sapphire_crystal",yes for panel/materials,transparent_panel_set validated,Available at coarse level. Laser-grade sacrificial window may need future refinement.,,
+availability_check,subsystem,Powder handling/recovery,"ebm_powder_handling_system_v0, hopper_feed_system, hopper_feed_steel, sealed_bin_carousel_v0",yes,ebm_powder_handling_system_v0 validated,"Available, though EBM-specific notes should be generalized for SLM.",,
+availability_check,subsystem,Heated build platform,ebm_build_platform_heated_v0,yes,item and recipe validated,Available. Reuse as metal powder-bed heated platform.,,
+availability_check,subsystem,Recoater,powder_recoater_module_v0,yes,item and recipe validated,Available. Reuse directly.,,
+availability_check,subsystem,Z-axis precision lift,"linear_actuator_precision, linear_stage_xyz_precision, linear_guide_rails",yes,linear_stage_xyz_precision validated,Available with adaptation. Prefer one-axis composition to avoid over-spec full XYZ stage.,,
+availability_check,subsystem,Recoater axis,"linear_guide_rails, lead_screw_assembly, stepper_motor_precision, bearing_set",yes,key items validated,Available. Compose in BOM instead of new axis module if needed.,,
+availability_check,subsystem,Sensors,"proximity_sensor_inductive, encoder_optical_simple_v0, measuring_scale_linear; avoid broad sensor_suite_general",yes,key items validated,Available. Use explicit minimal items.,,
+availability_check,subsystem,Thermal management,"thermal_management_system, radiator_panel_set, heat_rejection_system",yes,all validated,"Available. Prefer passive/radiator item, not fluid circulation.",,
+availability_check,subsystem,Cable/feedthrough,"assembled_cable_harness, electrical_feedthrough_vacuum",yes,both validated,Available.,,
+availability_check,subsystem,Seals/gaskets,"sealing_gaskets, seal_o_ring_rubber, gasket_sheet_part_v0, seal_set_high_temp",yes,key items validated,Available. Use explicit seal items rather than a vague dust seal kit.,,
+availability_check,subsystem,Fasteners,"fastener_kit_medium, fastener_kit_small, fastener_kit_large",yes,small/medium validated,Available as bounded kits.,,
+availability_check,subsystem,Controller/electronics,"microcontroller_or_embedded_board, power_electronics_module, temperature_controller_basic",yes,available by file/recipe search,Available but electronics-heavy; may be import or partial local manufacture depending phase.,,
+availability_check,subsystem,Alignment/metrology,"optical_metrology_tools, laser_alignment_system_imported, optical_square_set, measuring_scale_linear",yes,import-heavy,Available but often import-heavy. Keep only if needed for build/maintenance closure.,,
+availability_check,minimum_item,Frame stock / structure,"structural_steel_frame, steel_frame_welded, steel_frame_heavy_duty",,Exists; choose by mass range.,,,
+availability_check,minimum_item,Sheet enclosure,"enclosure_steel_large, chamber_shell_sealed",,Exists; prefer enclosure_steel_large for non-pressure dust enclosure.,,,
+availability_check,minimum_item,Window/panel,"transparent_panel_set, aluminosilicate_glass, sapphire_crystal",,Exists; transparent_panel_set validated.,,,
+availability_check,minimum_item,Linear rails,linear_guide_rails,,Exists and validated.,,,
+availability_check,minimum_item,Lead screw,lead_screw_assembly,,Exists and validated.,,,
+availability_check,minimum_item,Precision actuator,linear_actuator_precision,,Exists.,,,
+availability_check,minimum_item,Multi-axis stage,linear_stage_xyz_precision,,"Exists and validated, but over-broad for one Z axis.",,,
+availability_check,minimum_item,Motor,"stepper_motor_precision, drive_motor_medium",,"Exists; use stepper_motor_precision for axes, not heavy drive motor.",,,
+availability_check,minimum_item,Gear reducer,"gearbox_reducer_medium, gearbox_reducer_small",,Exists; use only if needed.,,,
+availability_check,minimum_item,Bearings,"bearing_set, bearing_set_heavy, bearing_set_sealed",,Exists; choose by load and environment.,,,
+availability_check,minimum_item,Encoder/scale,"encoder_optical_simple_v0, measuring_scale_linear, encoder_magnetic_v0",,Exists; key items validated.,,,
+availability_check,minimum_item,Endstop/proximity,proximity_sensor_inductive,,Exists and validated.,,,
+availability_check,minimum_item,Powder feed,"hopper_feed_steel, hopper_feed_system",,Exists.,,,
+availability_check,minimum_item,Powder recoater,powder_recoater_module_v0,,Exists and validated.,,,
+availability_check,minimum_item,Heated build platform,ebm_build_platform_heated_v0,,Exists and validated.,,,
+availability_check,minimum_item,Powder recovery,"ebm_powder_handling_system_v0, sealed_bin_carousel_v0",,Exists; may need note adaptation from EBM to SLM.,,,
+availability_check,minimum_item,O-rings,seal_o_ring_rubber,,Exists and validated.,,,
+availability_check,minimum_item,Gaskets,"sealing_gaskets, gasket_sheet_part_v0",,Exists and validated.,,,
+availability_check,minimum_item,High-temp seal,seal_set_high_temp,,Exists.,,,
+availability_check,minimum_item,Cable harness,"assembled_cable_harness, wiring_harness",,Exists; assembled_cable_harness validated.,,,
+availability_check,minimum_item,Electrical feedthrough,electrical_feedthrough_vacuum,,Exists and validated.,,,
+availability_check,minimum_item,Thermal/radiator,"thermal_management_system, radiator_panel_set",,Exists and validated.,,,
+availability_check,minimum_item,Controller,microcontroller_or_embedded_board,,Exists.,,,
+availability_check,minimum_item,Power electronics,"power_electronics_module, power_supply_dc_controlled, power_supply_high_voltage",,Exists; DC/HV supplies validated.,,,
+availability_check,minimum_item,Laser control,laser_power_control_system_v0,,Exists and validated.,,,
+availability_check,minimum_item,Laser source,none found,,Missing.,,,
+availability_check,minimum_item,Galvo scanner/F-theta optics,none found,,Missing.,,,
+validation_command,command,powder_recoater_module_v0,,,passed,Representative validation command passed,powder_recoater_module_v0,item
+validation_command,command,ebm_powder_handling_system_v0,,,passed,Representative validation command passed,ebm_powder_handling_system_v0,item
+validation_command,command,linear_stage_xyz_precision,,,passed,Representative validation command passed,linear_stage_xyz_precision,item
+validation_command,command,laser_power_control_system_v0,,,passed,Representative validation command passed,laser_power_control_system_v0,item
+validation_command,command,chamber_shell_sealed,,,passed,Representative validation command passed,chamber_shell_sealed,item
+validation_command,command,ebm_build_platform_heated_v0,,,passed,Representative validation command passed,ebm_build_platform_heated_v0,item
+validation_command,command,transparent_panel_set,,,passed,Representative validation command passed,transparent_panel_set,item
+validation_command,command,stepper_motor_precision,,,passed,Representative validation command passed,stepper_motor_precision,item
+validation_command,command,lead_screw_assembly,,,passed,Representative validation command passed,lead_screw_assembly,item
+validation_command,command,fastener_kit_small,,,passed,Representative validation command passed,fastener_kit_small,item
+validation_command,command,power_supply_dc_controlled,,,passed,Representative validation command passed,power_supply_dc_controlled,item
+validation_command,command,power_supply_high_voltage,,,passed,Representative validation command passed,power_supply_high_voltage,item
+validation_command,command,sealing_gaskets,,,passed,Representative validation command passed,sealing_gaskets,item
+validation_command,command,seal_o_ring_rubber,,,passed,Representative validation command passed,seal_o_ring_rubber,item
+validation_command,command,gasket_sheet_part_v0,,,passed,Representative validation command passed,gasket_sheet_part_v0,item
+validation_command,command,linear_guide_rails,,,passed,Representative validation command passed,linear_guide_rails,item
+validation_command,command,measuring_scale_linear,,,passed,Representative validation command passed,measuring_scale_linear,item
+validation_command,command,encoder_optical_simple_v0,,,passed,Representative validation command passed,encoder_optical_simple_v0,item
+validation_command,command,proximity_sensor_inductive,,,passed,Representative validation command passed,proximity_sensor_inductive,item
+validation_command,command,assembled_cable_harness,,,passed,Representative validation command passed,assembled_cable_harness,item
+validation_command,command,radiator_panel_set,,,passed,Representative validation command passed,radiator_panel_set,item
+validation_command,command,thermal_management_system,,,passed,Representative validation command passed,thermal_management_system,item
+validation_command,command,recipe_powder_recoater_module_v0,,,passed,Representative validation command passed,recipe_powder_recoater_module_v0,recipe
+validation_command,command,recipe_ebm_powder_handling_system_v0,,,passed,Representative validation command passed,recipe_ebm_powder_handling_system_v0,recipe
+validation_command,command,recipe_linear_stage_xyz_precision_v0,,,passed,Representative validation command passed,recipe_linear_stage_xyz_precision_v0,recipe
+validation_command,command,recipe_laser_power_control_system_v0,,,passed,Representative validation command passed,recipe_laser_power_control_system_v0,recipe
+validation_command,command,recipe_ebm_build_platform_heated_v0,,,passed,Representative validation command passed,recipe_ebm_build_platform_heated_v0,recipe
+validation_command,command,recipe_chamber_shell_sealed_v0,,,passed,Representative validation command passed,recipe_chamber_shell_sealed_v0,recipe
+validation_command,command,recipe_heat_rejection_system_v0,,,passed,Representative validation command passed,recipe_heat_rejection_system_v0,recipe
+validation_command,command,recipe_electrical_feedthrough_vacuum_v0,,,passed,Representative validation command passed,recipe_electrical_feedthrough_vacuum_v0,recipe
+validation_command,command,recipe_fastener_kit_medium_v0,,,passed,Representative validation command passed,recipe_fastener_kit_medium_v0,recipe
+validation_command,command,recipe_sealing_gaskets_v0,,,passed,Representative validation command passed,recipe_sealing_gaskets_v0,recipe
+validation_gap,minimum_item,position_sensor_set,none found,no,not_found_excluded,"Candidate not found during search; excluded from recommended BOM and replaced by explicit proximity_sensor_inductive, encoder_optical_simple_v0, or measuring_scale_linear.",,

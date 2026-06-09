@@ -1,0 +1,13 @@
+Trace label,Row count,Qty,Disposition
+cable_feedthrough_mapped_to_feedthrough_item,3,3,Retained/adapted
+diagnostic_windows_cameras,12,12,Mapped in later BOM pass
+fasteners,27,179,Mapped in later BOM pass
+laser_scanner,9,9,Mapped in later BOM pass
+misc_folded_to_nearest_subsystem,19,27,Mapped in later BOM pass
+motion_axes,72,118,Mapped in later BOM pass
+powder_handling_build_platform,29,35,Mapped in later BOM pass
+purge_gas_oxygen_removed,22,22,Removed in lunar first pass
+seals_gaskets,12,16,Mapped in later BOM pass
+structure_enclosure_access,94,199,Mapped in later BOM pass
+vacuum_gas_associated_support_removed,25,47,Removed in lunar first pass
+vacuum_pump_plumbing_removed,77,430,Removed in lunar first pass
