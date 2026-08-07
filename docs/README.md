@@ -26,6 +26,10 @@ require manual investigation/update of references.
 - `docs/self_reproducing_set.txt` — Canonical target machine list for the demo
 - `docs/minimal_self_reproducing_set.md` — Current minimal self‑reproducing machine set (reference)
 
+## Lunar Material Design References
+- `docs/lunar_material.md` — Material/raw-material/resource classification and availability guide for choosing new lunar machine designs
+- `docs/lunar_material_kb_comparison.md` — Comparison between source-derived lunar material availability and current KB coverage
+
 ### Conservative Mode: The Default Approach
 
 **All queue work should follow Conservative Mode** - treating queue items as potential symptoms rather than direct fix requests.
@@ -254,7 +258,7 @@ Supporting reports by gap type (optional, for debugging):
 - Add tasks: `.venv/bin/python -m kbtool dedupe add --file <json_or_jsonl>` (entries need `id` and optional `kind`, `reason`, `candidate_ids`, `notes`, `hints`, `refs`, `category`).
 - Suggested staging for add files: drop JSON/JSONL under `dedupe_tasks/` and add via the CLI for auditability.
 - Seeding: manual/agent review (e.g., `out/reports/inventory.md`); no auto-population yet.
-- Decisions and precedents: log in `docs/dedupe_decisions.md`; annotate items with `alternatives`/`dedupe_candidate` (to be adopted as schema fields).
+- Decisions, precedents, and deleted YAML payloads: log in `docs/kb_cleanup_log.md`; annotate items with `alternatives`/`dedupe_candidate` where retained (to be adopted as schema fields).
 
 ## Seed Files (System-Level Roadmaps)
 

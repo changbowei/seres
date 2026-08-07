@@ -36,6 +36,11 @@ docs/paper_reviews/
 
 # Temporary files
 *.tmp
+*.bak
+*.backup
+*_old.md
+*_backup.md
+test/tmp/
 .cache/
 .mpl_cache/
 .pytest_cache/

@@ -1,5 +1,5 @@
 id: test_part_v0
-kind: part
+kind: monolithic_part
 name: Test Part
 mass_kg: 5.0
 material_class: steel

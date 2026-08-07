@@ -114,7 +114,7 @@ class TestEagerLoading:
         assert "test_part_v0" in loader.items
         item = loader.items["test_part_v0"]
         assert isinstance(item, RawItem)
-        assert item.kind == "part"
+        assert item.kind == "monolithic_part"
         assert item.material_class == "steel"
 
     def test_load_units(self, test_kb_root):
@@ -216,7 +216,7 @@ class TestLazyLoading:
 
         assert item is not None
         assert isinstance(item, RawItem)
-        assert item.kind == "part"
+        assert item.kind == "monolithic_part"
 
     def test_get_item_not_found(self, test_kb_root):
         """Return None for non-existent item."""

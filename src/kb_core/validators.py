@@ -22,6 +22,7 @@ from .unit_converter import (
 )
 from .override_resolver import resolve_recipe_step_with_kb
 from .calculations import calculate_mass_balance, CalculationError
+from .performance_vocabulary import performance_requirement_errors
 
 
 class ValidationLevel(Enum):
@@ -158,6 +159,20 @@ def validate_item(item: Any) -> List[ValidationIssue]:
     unit = item_dict.get("unit")
     mass = item_dict.get("mass")
     mass_kg = item_dict.get("mass_kg")
+
+    for field_path, message in performance_requirement_errors(
+        item_dict.get("performance_requirements")
+    ):
+        issues.append(ValidationIssue(
+            level=ValidationLevel.ERROR,
+            category="item",
+            rule="performance_requirement_vocabulary",
+            entity_type="item",
+            entity_id=item_id,
+            message=message,
+            field_path=field_path,
+            fix_hint="Use term IDs from content/kb/schema/performance_requirement_vocabulary.yaml",
+        ))
 
     if not unit_kind:
         issues.append(ValidationIssue(
