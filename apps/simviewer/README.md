@@ -59,26 +59,23 @@ npm run preview
 
 Then open the printed local URL (typically `http://localhost:4173/`).
 
-## GitHub Pages deployment
+## Published GitHub Pages build
 
-The repository includes a simple GitHub Actions workflow:
-
-```text
-.github/workflows/simviewer-pages.yml
-```
-
-It deploys the already-committed `apps/simviewer/public/data/*.json` dataset.
-It does not regenerate KB/index/simulation data in CI.
-
-To enable the hosted site on `changbowei/seres`:
-
-1. Push the workflow to GitHub.
-2. In GitHub, open Settings -> Pages.
-3. Set Source to "GitHub Actions".
-4. Push to `main` or `improve-ebf3-fidelity`, or run the workflow manually.
-
-Expected URL:
+For `changbowei`'s content line, publish the static build from the separate
+content repository:
 
 ```text
-https://changbowei.github.io/seres/
+https://changbowei.github.io/seres-content/
 ```
+
+The site root redirects to:
+
+```text
+https://changbowei.github.io/seres-content/simviewer/
+```
+
+The simple publication flow is: build this app, copy `apps/simviewer/dist/`
+into the `seres-content/simviewer/` directory, then commit and push
+`changbowei/seres-content`. This uses the already-committed
+`apps/simviewer/public/data/*.json` dataset and does not regenerate
+KB/index/simulation data during publication.
